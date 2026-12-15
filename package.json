@@ -1,0 +1,29 @@
+{
+  "name": "premium-discord-bot",
+  "version": "3.0.0",
+  "description": "Public-ready Discord bot: moderation with role hierarchy, giveaways, tickets, automod, anti-raid, logging and a web dashboard.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "deploy": "node handlers/deploySlash.js",
+    "emojis:migrate": "node scripts/migrateEmojis.js"
+  },
+  "dependencies": {
+    "@discordjs/rest": "^2.3.0",
+    "chalk": "^4.1.2",
+    "discord-api-types": "^0.37.83",
+    "discord.js": "^14.14.1",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "mongoose": "^8.3.4",
+    "ms": "^2.1.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "license": "MIT"
+}

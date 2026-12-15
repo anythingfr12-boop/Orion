@@ -1,0 +1,11 @@
+process.env.OWNER_IDS='600000000000000001'; process.env.DASHBOARD_URL='https://x.example.com';
+const AccessKey=require('./models/AccessKey'); const store=[];
+const mk=d=>Object.assign(d,{_id:'64b0000000000000000000'+String(store.length+10),save:async()=>{}});
+AccessKey.create=async d=>{const x=mk({failedAttempts:0,loginCount:0,revoked:false,createdAt:new Date(),...d});store.push(x);return x};
+AccessKey.find=q=>{ const rows=store.filter(k=>(q.userId?k.userId===q.userId:true)&&(q.revoked===undefined||k.revoked===q.revoked)&&(!q.expiresAt||k.expiresAt>new Date())); const p=Promise.resolve(rows); p.sort=()=>Promise.resolve(rows); return p; };
+AccessKey.findOneAndUpdate=async(q,u)=>{const k=store.find(x=>String(x._id)===String(q._id)&&x.revoked===q.revoked);if(!k)return null;Object.assign(k,u.$set);return k};
+AccessKey.countDocuments=async q=>store.filter(k=>q.revoked===true?k.revoked:(!k.revoked&&(q.expiresAt?.$gt?k.expiresAt>new Date():k.expiresAt<=new Date()))).length;
+const E=require('./config/config').EMOJIS; for(const k of ['dash_prev','dash_next','dash_refresh','dash_revoked','dash_active','dash_expired','dash_shield_key','dash_ok','dash_warning','dash_link','messages','loading']) console.log(k.padEnd(16), JSON.stringify(E[k]));
+const acc=require('./commands/config/access');
+const out=[]; const base=(sub,opts={})=>({user:{id:'600000000000000001',send:async()=>true},guildId:'300000000000000001',options:{getSubcommand:()=>sub,getUser:()=>({id:'500000000000000001',bot:false,send:async()=>true}),getInteger:()=>opts.days??null,getString:n=>opts[n]??null,getBoolean:()=>null},deferReply:async()=>{},reply:async p=>out.push(p),editReply:async p=>out.push(p),update:async p=>out.push(p),message:{embeds:[{title:'x'}]}});
+(async()=>{ for(const [n,f] of [['grant',()=>acc.execute(base('grant',{days:7}))],['list',()=>acc.execute(base('list'))],['revoke',()=>acc.execute(base('revoke'))],['btn revoke',()=>acc.handleButton(base('x'),['revoke',String(store[0]?._id),'0'])]]) { try{ await f(); console.log('OK  ',n);}catch(e){console.log('FAIL',n,e.message,'\n   ',(e.stack.split('\n').find(l=>/builders|access\.js/.test(l))||'').trim());} } process.exit(0)})();
