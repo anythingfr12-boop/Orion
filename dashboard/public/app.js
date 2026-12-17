@@ -480,7 +480,7 @@ function giveawaysView() {
 
 function msgcounterView() {
   const m = state.d.msgcounter;
-  return h('div', null, pageHead('Message Counter', 'Counts only clean 3-word messages in the channels you pick — spam and repeats are ignored.', 'msgcounter'),
+  return h('div', null, pageHead('Message Counter', 'Counts clean messages with at least 3 words in the channels you pick — spam and repeats are ignored.', 'msgcounter'),
     card('📍 Counting channels', h('p', { class: 'hint', style: { marginTop: 0 } }, 'The counter only runs in these channels. See the boards with /msg and /msglb.'),
       chansField(m.msgChannelIds, v => { m.msgChannelIds = v; markDirty(); })),
     h('p', { class: 'hint' }, 'Admins can correct counts with /msgincrease and /msgdecrease. The daily board resets at 12:00 AM IST.'));

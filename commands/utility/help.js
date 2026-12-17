@@ -66,11 +66,11 @@ const CATEGORIES = {
     label: 'Message Counter',
     emoji: E.messages,
     color: 0x1ABC9C,
-    description: 'Counts clean 3-word messages — daily and all-time leaderboards.',
+    description: 'Counts clean messages with at least 3 words — daily and all-time leaderboards.',
     commands: [
       { name: 'msg', emoji: E.messages, desc: 'Show your (or someone\'s) counted messages.', usage: '/msg [user]', prefix: '!msg [@user]', args: '`[user]` — Defaults to yourself', perms: 'None (everyone)' },
       { name: 'msglb', emoji: E.trophy, desc: 'Message leaderboard — daily (resets 12:00 AM IST) or all-time.', usage: '/msglb [type] [page]', prefix: '!msglb [type] [page]', args: '`[type]` — daily or all-time board\n`[page]` — Page number', perms: 'None (everyone)' },
-      { name: 'msgchannel', emoji: E.channel, desc: 'Set the channels where 3-word messages are counted.', usage: '/msgchannel <add|remove|list|clear> [channel]', prefix: '!msgchannel <add|remove|list|clear> [#channel]', args: '`add/remove` + channel · `list` · `clear`', perms: 'Administrator' },
+      { name: 'msgchannel', emoji: E.channel, desc: 'Set the channels where messages with at least 3 words are counted.', usage: '/msgchannel <add|remove|list|clear> [channel]', prefix: '!msgchannel <add|remove|list|clear> [#channel]', args: '`add/remove` + channel · `list` · `clear`', perms: 'Administrator' },
       { name: 'msgincrease', emoji: E.levelup, desc: 'Add to a member\'s counted messages.', usage: '/msgincrease <user> [amount]', prefix: '!msgincrease <@user> [amount]', args: '`<user>` — Member\n`[amount]` — Default 1', perms: 'Giveaway Manager / Mod / Admin' },
       { name: 'msgdecrease', emoji: E.delete, desc: 'Remove from a member\'s counted messages.', usage: '/msgdecrease <user> [amount]', prefix: '!msgdecrease <@user> [amount]', args: '`<user>` — Member\n`[amount]` — Default 1', perms: 'Giveaway Manager / Mod / Admin' },
     ],

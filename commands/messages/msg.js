@@ -1,4 +1,4 @@
-// commands/messages/msg.js  —  Show someone's counted 3-word messages
+// commands/messages/msg.js  —  Show someone's counted minimum 3-word messages
 'use strict';
 const { SlashCommandBuilder } = require('discord.js');
 const Embed = require('../../utils/embedBuilder');

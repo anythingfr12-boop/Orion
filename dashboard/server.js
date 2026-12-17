@@ -486,7 +486,7 @@ function startDashboard(client) {
     res.json({ ok: true });
   }));
 
-  // 3-word message counter channels
+  // Minimum 3-word message counter channels
   api.put('/guilds/:id/msgcounter', requireGuildAdmin, wrap(async (req, res) => {
     const ids = [...new Set((Array.isArray(req.body?.msgChannelIds) ? req.body.msgChannelIds : []).map(String))].slice(0, 25);
     if (ids.some(id => !chanOk(req.guild, id))) return bad(res, 'Unknown channel');

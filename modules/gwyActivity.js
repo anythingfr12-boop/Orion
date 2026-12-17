@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────────────────────
 //   modules/gwyActivity.js — message tracking for giveaway requirements and the
-//   3-word message counter (/msg, /msglb …). Never blocks commands.
+//   minimum 3-word message counter (/msg, /msglb …). Never blocks commands.
 // ─────────────────────────────────────────────────────────────────────────────
 'use strict';
 const UserActivity = require('../models/UserActivity');
@@ -30,7 +30,7 @@ function handle(message, isCommand) {
       }
     }
 
-    // ── 3-word message counter (only acts in channels set with /msgchannel) ──
+    // ── Minimum 3-word message counter (only acts in channels set with /msgchannel) ──
     if (conf.modules.msgcounter) await msgCounter.handleMessage(message, isCommand);
   })().catch(err => logger.error('[gwyActivity] failed', err));
 }

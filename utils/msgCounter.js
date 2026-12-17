@@ -1,9 +1,9 @@
-// utils/msgCounter.js  —  "3-word message" counter
+// utils/msgCounter.js  —  "minimum 3-word message" counter
 //
 // A message counts only when ALL of these are true:
 //   1. it was sent in a channel set with /msgchannel
 //   2. it is not a bot command
-//   3. it has exactly REQUIRED_WORDS words (mentions, emoji, links and
+//   3. it has at least REQUIRED_WORDS words (mentions, emoji, links and
 //      punctuation-only tokens are NOT words)
 //   4. it is not one of the same user's 4th+ messages in a row in that channel
 //      (MAX_STREAK in a row count; any message from someone else resets it)
@@ -14,10 +14,10 @@ const MsgCount = require('../models/MsgCount');
 const MsgDaily = require('../models/MsgDaily');
 
 // ── Tunables ─────────────────────────────────────────────────────────────────
-const REQUIRED_WORDS = 3;          // message must have exactly this many words
+const REQUIRED_WORDS = 3;          // message must have at least this many words
 const MAX_STREAK     = 3;          // 3 in a row count — the 4th+ in a row does not
 const SPAM_WINDOW_MS = 2 * 60_000; // compare against what the user sent in the last 2 min…
-const SPAM_HISTORY   = 6;          // …and at most their last 6 three-word messages
+const SPAM_HISTORY   = 6;          // …and at most their last 6 eligible messages
 const SIMILARITY     = 0.85;       // 0–1. Lower = stricter (more spam caught), higher = more lenient
 
 // ── Channel-list cache (so we don't hit the DB on every message) ─────────────
@@ -115,7 +115,7 @@ async function handleMessage(message, isCommand) {
   // Rules 2 + 3
   if (isCommand) return;
   const words = toWords(message.content);
-  if (words.length !== REQUIRED_WORDS) return;
+  if (words.length < REQUIRED_WORDS) return;
 
   // Rule 5 — spam / similar message check (always record it, so repeating keeps being flagged)
   const now  = Date.now();

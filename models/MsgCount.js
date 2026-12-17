@@ -1,4 +1,4 @@
-// models/MsgCount.js  —  Per-user "3-word message" counter (separate from UserActivity)
+// models/MsgCount.js  —  Per-user "minimum 3-word message" counter (separate from UserActivity)
 'use strict';
 const mongoose = require('mongoose');
 

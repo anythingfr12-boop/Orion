@@ -1,4 +1,4 @@
-// commands/messages/msgchannel.js  —  Choose which channels the 3-word counter runs in
+// commands/messages/msgchannel.js  —  Choose which channels the minimum 3-word counter runs in
 'use strict';
 const { SlashCommandBuilder, ChannelType, MessageFlags } = require('discord.js');
 const Embed = require('../../utils/embedBuilder');
@@ -34,7 +34,7 @@ module.exports = {
   cooldown: cfg.COOLDOWNS.CONFIG,
   data: new SlashCommandBuilder()
     .setName('msgchannel')
-    .setDescription('Set the channels where 3-word messages are counted')
+    .setDescription('Set the channels where messages with at least 3 words are counted')
     .addSubcommand(s => s.setName('add').setDescription('Start counting in a channel')
       .addChannelOption(o => o.setName('channel').setDescription('Channel').setRequired(true)
         .addChannelTypes(ChannelType.GuildText, ChannelType.GuildAnnouncement)))
@@ -53,7 +53,7 @@ module.exports = {
 
     const ch = interaction.options.getChannel('channel');
     await run(interaction.guildId, sub, ch);
-    const text = sub === 'add'    ? `${E.channel}  Now counting 3-word messages in ${ch}.`
+    const text = sub === 'add'    ? `${E.channel}  Now counting messages with at least 3 words in ${ch}.`
                : sub === 'remove' ? `${E.channel}  No longer counting in ${ch}.`
                :                    `${E.channel}  Counting turned off in all channels.`;
     await tempReply(interaction, { embeds: [Embed.success('Message Counter Updated', text)] });
@@ -79,7 +79,7 @@ module.exports = {
       return message.reply({ embeds: [Embed.missingArgs('msgchannel', USAGE)] });
 
     await run(message.guildId, sub, ch);
-    const text = sub === 'add' ? `${E.channel}  Now counting 3-word messages in ${ch}.`
+    const text = sub === 'add' ? `${E.channel}  Now counting messages with at least 3 words in ${ch}.`
                                : `${E.channel}  No longer counting in ${ch}.`;
     await tempReply(message, { embeds: [Embed.success('Message Counter Updated', text)] });
   },

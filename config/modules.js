@@ -20,7 +20,7 @@ const MODULES = {
   logging:    { name: 'Logging',    icon: '📜', desc: 'Per-event log channels for everything that happens.', defaultOn: true },
   tickets:    { name: 'Tickets',    icon: '🎫', desc: 'Private support channels with a custom panel.',    defaultOn: true  },
   leveling:   { name: 'Leveling',   icon: '⭐', desc: 'XP, ranks and role rewards.',                       defaultOn: true  },
-  msgcounter: { name: 'Message Counter', icon: '💬', desc: '3-word message counter with daily & all-time boards.', defaultOn: true  },
+  msgcounter: { name: 'Message Counter', icon: '💬', desc: 'Minimum 3-word message counter with daily & all-time boards.', defaultOn: true  },
   giveaways:  { name: 'Giveaways',  icon: '🎉', desc: 'Run giveaways with bonus entries.',                 defaultOn: true  },
 };
 

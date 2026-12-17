@@ -1,6 +1,6 @@
 # 🛡️ Premium Discord Bot
 
-Moderation with **role hierarchy**, **giveaways**, **tickets**, **automod**, **anti-raid**, **logging**, **welcome/autoroles**, **leveling**, a **3-word message counter**, custom commands — all configurable from a **web dashboard**.
+Moderation with **role hierarchy**, **giveaways**, **tickets**, **automod**, **anti-raid**, **logging**, **welcome/autoroles**, **leveling**, a **minimum 3-word message counter**, custom commands — all configurable from a **web dashboard**.
 
 ## Quick start (local)
 ```bash

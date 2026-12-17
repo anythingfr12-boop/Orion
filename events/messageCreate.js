@@ -129,7 +129,7 @@ module.exports = {
     const prefix    = await getPrefix(guildId);
     const isCommand = typeof message.content === 'string' && message.content.startsWith(prefix);
 
-    // ── Giveaway requirement tracking + 3-word message counter (non-blocking) ──
+    // ── Giveaway requirement tracking + minimum 3-word message counter (non-blocking) ──
     require('../modules/gwyActivity').handle(message, isCommand);
     if (!isCommand) require('../modules/autoresponder').handle(message);
 

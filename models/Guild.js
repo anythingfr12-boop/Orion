@@ -54,7 +54,7 @@ const guildSchema = new Schema({
   gwyBonusEnabled:    { type: Boolean, default: true },   // master switch for bonus-entry roles
   gwyBlacklistRoleId: { type: String, default: null },    // server-wide: this role can never enter giveaways
   botAdminRoleId:     { type: String, default: null },    // role with full bot-management rights
-  msgChannelIds:      { type: [String], default: [] },    // channels where the 3-word message counter runs
+  msgChannelIds:      { type: [String], default: [] },    // channels where the minimum 3-word message counter runs
 
   // ── XP multipliers per role ────────────────────────────────────────────────
   xpMultipliers: [
